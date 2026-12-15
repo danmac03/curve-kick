@@ -11,7 +11,7 @@ window.CONFIG = {
 
   // --- The match ---
   shotsEach: { value: 5, min: 1, max: 10, step: 1 },        // shots per player before sudden death
-  tutorialShots: { value: 2, min: 0, max: 5, step: 1 },     // a player's first N shots show the finger demo
+  tutorialShots: { value: 1, min: 0, max: 5, step: 1 },     // the first N shots after opening the game show the finger demo
 
   // --- The swipe (logical pixels, the screen is 1280 x 720) ---
   minSwipe: { value: 40, min: 10, max: 120, step: 5 },      // shorter than this is a tap, not a shot

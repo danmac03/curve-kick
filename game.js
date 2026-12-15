@@ -641,7 +641,9 @@ function readSwipe(pts) {
   return { u, v, curve };
 }
 
+let shotsSinceOpen = 0; // real shots since the game was opened: the finger lesson is only for the first
 function launch({ u, v, curve }) {
+  if (state.mode !== 'intro') shotsSinceOpen++;
   const sp = SPOTS[state.dive];
   const inGoal = Math.abs(u) <= 0.97 && v <= 0.97;
   const reach = tune.keeperReach * (1 - Math.min(1, Math.abs(curve)) * tune.curveBeat);
@@ -881,11 +883,10 @@ function drawPrompts() {
   } else if (ph === 'aim') {
     if (m === 'local') top(`${nameOf(S).toUpperCase()}: swipe the ball at the goal!`, 'Bend your swipe to curve it', TEAM[S].light);
     else top('Your shot! Swipe the ball at the goal', 'Bend your swipe to curve it', TEAM[S].light);
-    const taken = state.shots[S].length;
     if (drag && drag.pts.length > 1) {
       ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
       ctx.beginPath(); drag.pts.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y))); ctx.stroke();
-    } else if (taken < tune.tutorialShots && !state.aim.used) drawLesson();
+    } else if (shotsSinceOpen < tune.tutorialShots && !state.aim.used) drawLesson(); // only the very first shot
     if (state.aim.used) {
       const a = state.aim, x = goalX(a.u), y = goalY(a.v);
       ctx.strokeStyle = 'rgba(255,238,120,0.7)'; ctx.lineWidth = 4; ctx.setLineDash([10, 10]);
@@ -1291,7 +1292,6 @@ scenes.intro = {
           if (q > 0) {
             ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
             ctx.beginPath(); for (let i = 0; i <= 20; i++) { const p = introSwipe(q * i / 20); i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y); } ctx.stroke();
-            const f = introSwipe(q); drawHand(f.x, f.y);
           }
         } else if (ph === 'flight') textO(line.say, W / 2, 112, 32, TEAM[striker()].light);
         else drawPrompts();

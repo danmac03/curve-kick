@@ -1,6 +1,6 @@
 // Keeps a copy of the game on the phone, so it opens with no internet and no computer.
 // Network first (so a new version arrives as soon as there is Wi-Fi), the saved copy otherwise.
-const CACHE = 'curve-kick-v2';
+const CACHE = 'curve-kick-20261214225738';
 const FILES = ['./', 'index.html', 'config.js', 'game.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => {
