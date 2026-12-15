@@ -580,7 +580,7 @@ const mine = p => state.me === p;
 /** The name to show for a side: what the player typed, or a stand-in. */
 function nameOf(p) {
   const n = (state.names[p] || '').trim();
-  if (state.mode === 'cpu' || state.mode === 'solo') return p === 'blue' ? (n || 'YOU') : state.mode === 'solo' ? 'ELF KEEPER' : 'COMPUTER';
+  if (state.mode === 'cpu' || state.mode === 'solo') return p === 'blue' ? (n || 'YOU') : state.mode === 'solo' ? 'RODRIGO' : 'COMPUTER';
   return n || TEAM[p].name;
 }
 const isYou = p => nameOf(p) === 'YOU';
@@ -1130,7 +1130,7 @@ const scenes = {
       } else textO(`${nameOf('blue').toUpperCase()} ${goals('blue')}  -  ${goals('red')} ${nameOf('red').toUpperCase()}`, W / 2, 310, 44, '#ffffff');
       const lost = other(state.winner);
       const g = goals('blue'), N = state.N;
-      const line = state.mode === 'solo' ? (g === N ? 'Perfect! Pedro and Rodrigo are amazed!' : g * 2 >= N ? 'Great shooting! Can you score them all?' : 'Keep practising, the elf keeper is tricky!')
+      const line = state.mode === 'solo' ? (g === N ? 'Perfect! Rodrigo could not stop a single one!' : g * 2 >= N ? 'Great shooting! Can you score them all?' : 'Keep practising, Rodrigo is a tricky keeper!')
         : state.mode === 'cpu' ? (state.winner === 'blue' ? 'You beat the computer!' : 'The computer wins this time. Try again!')
         : `Good game, ${nameOf(lost)}! Want revenge?`;
       text(line, W / 2, 368, 26, '#d6e4ff', 'center', true);
@@ -1159,7 +1159,7 @@ function startIntro() {
   intro = { stage: 'credits', t: 0 }; scene = 'intro';
   startMusic();
 }
-function endIntro() { stopMusic(); reset(); scene = 'title'; }
+function endIntro() { reset(); scene = 'title'; } // the tune keeps playing through the menu and the matches
 // ---- Keep the phone's screen on while the game is open -------------------------------------
 // The Wake Lock API works on https and localhost; over the home Wi-Fi (plain http) phones refuse
 // it, so the fallback plays a tiny silent looping video of the game, which keeps Android awake.
