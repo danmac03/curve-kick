@@ -224,6 +224,7 @@ const BALL0 = { x: 640, y: 636 };                       // penalty spot on scree
 const TEAM = {
   blue: { name: 'GREEN', main: '#2e9e44', dark: '#1b6b2c', light: '#a6eba9' }, // Pedro's green (key kept as 'blue')
   red: { name: 'RED', main: '#e53935', dark: '#a41f1c', light: '#ffb0a8' },
+  yellow: { name: 'YELLOW', main: '#ffd600', dark: '#c79a00', light: '#fff3a0' }, // Milan's solo jersey
 };
 const other = p => (p === 'blue' ? 'red' : 'blue');
 // Six dive spots: top row 1-3, bottom row 4-6, left to right. u: -1..1 across, v: 0..1 up.
@@ -362,7 +363,8 @@ function elfTunic(top, bot, wTop, wBot, beltY, c) {
 
 /** The elf striker, seen from behind. (x, y) is between the feet; k is the kick, 0 standing to 1 done. */
 function drawStriker(x, y, team, k = 0, s = 1) {
-  const T = TEAM[team];
+  const solo = state.mode === 'solo' && team === 'blue'; // solo: Milan's yellow number 14
+  const T = TEAM[solo ? 'yellow' : team];
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
   ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.beginPath(); ctx.ellipse(10, 0, 60, 13, 0, 0, 7); ctx.fill();
   stripedLimb(-14, -82, -20, -12, 16, T.main, '#ffffff');
@@ -375,9 +377,13 @@ function drawStriker(x, y, team, k = 0, s = 1) {
   stripedLimb(kx, ky, fx, fy, 16, T.main, '#ffffff');
   elfShoe(fx, fy + 2, 1, T.dark, sw > 0 ? -0.4 * sw : 0);
   elfTunic(-166, -90, 30, 40, -112, T.main);
-  // a gold star on the back instead of a number
   ctx.save(); ctx.translate(0, -140);
-  blob('#ffd54f', () => { for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 6 : 14; ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r); } ctx.closePath(); }, 2.5);
+  if (solo) { // a black 14 on the back
+    ctx.font = `bold 40px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#111111'; ctx.fillText('14', 0, 2);
+  } else { // a gold star on the back instead of a number
+    blob('#ffd54f', () => { for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 6 : 14; ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r); } ctx.closePath(); }, 2.5);
+  }
   ctx.restore();
   limb(-30, -158, -50, -112, 14, T.main); limb(-50, -122, -54, -104, 12, '#f2c7a5');
   limb(30, -158, 50, -112, 14, T.main); limb(50, -122, 54, -104, 12, '#f2c7a5');
@@ -928,7 +934,7 @@ function openSetup(mode) {
   $('ui-title').textContent = mode === 'solo' ? 'Solo: penalty practice' : mode === 'cpu' ? '1 player' : mode === 'local' ? '2 players, one phone' : '2 players, two phones';
   $('lab-a').textContent = mode === 'local' ? 'Green player' : 'Your name';
   $('row-b').hidden = mode !== 'local';
-  $('name-a').value = stored(mode === 'local' ? 'blue' : 'me');
+  $('name-a').value = mode === 'solo' ? (stored('solo') || 'Milan') : stored(mode === 'local' ? 'blue' : 'me');
   $('name-b').value = stored('red');
   $('name-a').placeholder = mode === 'local' ? 'GREEN' : 'YOU';
   $('name-b').placeholder = 'RED';
@@ -942,7 +948,7 @@ function closeSetup() { ui.hidden = true; document.activeElement && document.act
 function readNames() {
   const a = cleanName($('name-a').value), b = cleanName($('name-b').value);
   if (setup.mode === 'local') { store('blue', a); store('red', b); return { blue: a, red: b }; }
-  store('me', a); return { blue: a, red: '' };
+  store(setup.mode === 'solo' ? 'solo' : 'me', a); return { blue: a, red: '' };
 }
 $('sh-minus').onclick = () => { setup.shots = Math.max(1, setup.shots - 1); $('sh-val').textContent = setup.shots; sfx.tap(); };
 $('sh-plus').onclick = () => { setup.shots = Math.min(10, setup.shots + 1); $('sh-val').textContent = setup.shots; sfx.tap(); };
