@@ -1152,7 +1152,7 @@ const INTRO_SHOTS = [
   { dive: 5, shot: { u: -0.74, v: 0.8, curve: 0.9 }, say: 'Pedro again, with a giant curve!' },
   { dive: 5, shot: { u: 0.56, v: 0.3, curve: -0.5 }, say: 'Rodrigo has to score...' },
 ];
-const INTRO_CREDITS = 3.8, INTRO_AIM = 0.8, INTRO_RESULT = 1.25, INTRO_END = 6.4, INTRO_FLIGHT = 1.35, INTRO_READ = 4.4; // seconds (animation, not tuning)
+const INTRO_CREDITS = 6.8, INTRO_AIM = 0.65, INTRO_RESULT = 1.0, INTRO_END = 6.4, INTRO_FLIGHT = 1.6, INTRO_READ = 4.4; // seconds (animation, not tuning)
 let intro = { stage: 'credits', t: 0 };
 function startIntro() {
   reset('intro', 0, 2, { blue: 'Pedro', red: 'Rodrigo' });
@@ -1260,7 +1260,7 @@ scenes.intro = {
       drawSnow();
       ctx.fillStyle = 'rgba(20,33,61,0.72)'; ctx.fillRect(0, 0, W, H);
       const t = intro.t;
-      let a = fade(0, 1.9, t);
+      let a = fade(0, 3.4, t);
       if (a > 0) {
         ctx.globalAlpha = a;
         drawElfHead(470, 250, 'blue', 2.2); drawElfHead(810, 250, 'red', 2.2);
@@ -1268,7 +1268,7 @@ scenes.intro = {
         textO('the Christmas elves, present...', W / 2, 430, 44, '#ffffff');
         ctx.globalAlpha = 1;
       }
-      a = fade(1.9, INTRO_CREDITS + 0.4, t);
+      a = fade(3.4, INTRO_CREDITS + 0.4, t);
       if (a > 0) {
         ctx.globalAlpha = a;
         textO('a game they made', W / 2, 290, 56, '#ffffff');
